@@ -8,12 +8,12 @@ export async function POST(request: Request) {
   }
 
   const body = await request.json().catch(() => null);
-  if (!body || typeof body.roundId !== "string" || !Array.isArray(body.held)) {
+  if (!body || typeof body.roundToken !== "string" || !Array.isArray(body.held)) {
     return NextResponse.json({ error: "Invalid payload." }, { status: 400 });
   }
 
   try {
-    const round = rerollRound(body.roundId, body.held.map(Boolean));
+    const round = rerollRound(body.roundToken, body.held.map(Boolean));
     return NextResponse.json(round);
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unable to reroll.";

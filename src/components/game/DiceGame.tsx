@@ -200,7 +200,7 @@ export function DiceGame() {
       const response = await fetch("/api/round/reroll", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ roundId: round.id, held }),
+        body: JSON.stringify({ roundToken: round.roundToken, held }),
       });
 
       const payload = await response.json();
@@ -231,7 +231,7 @@ export function DiceGame() {
       const response = await fetch("/api/round/stand", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ roundId: round.id }),
+        body: JSON.stringify({ roundToken: round.roundToken }),
       });
 
       const payload = await response.json();

@@ -8,12 +8,12 @@ export async function POST(request: Request) {
   }
 
   const body = await request.json().catch(() => null);
-  if (!body || typeof body.roundId !== "string") {
+  if (!body || typeof body.roundToken !== "string") {
     return NextResponse.json({ error: "Invalid payload." }, { status: 400 });
   }
 
   try {
-    const result = standRound(body.roundId);
+    const result = standRound(body.roundToken);
     return NextResponse.json(result);
   } catch (error) {
     const message = error instanceof Error ? error.message : "Unable to stand.";

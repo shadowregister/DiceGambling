@@ -35,6 +35,7 @@ export type RoundPublic = {
   nonce: number;
   dice: number[];
   rerollsLeft: number;
+  roundToken: string;
 };
 
 export type RoundResult = RoundPublic & {

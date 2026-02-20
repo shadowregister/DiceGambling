@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+:root {
+  --background: #05070b;
+  --foreground: #f9f6f0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-title: var(--font-title);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+.font-title {
+  font-family: var(--font-title), "Times New Roman", serif;
+  letter-spacing: 0.02em;
+}
+
+.bg-casino {
+  position: relative;
+  background:
+    radial-gradient(1200px 800px at 15% 10%, rgba(255, 199, 102, 0.18), transparent 65%),
+    radial-gradient(900px 700px at 80% 20%, rgba(71, 193, 255, 0.14), transparent 60%),
+    radial-gradient(1000px 900px at 40% 90%, rgba(67, 255, 184, 0.12), transparent 60%),
+    linear-gradient(160deg, #090b11 0%, #061a17 45%, #090b11 100%);
+}
+
+.bg-casino::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 120px 120px;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+@keyframes dice-roll {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  30% {
+    transform: rotate(12deg) scale(1.05);
+  }
+  60% {
+    transform: rotate(-8deg) scale(0.98);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.animate-dice-roll {
+  animation: dice-roll 0.35s ease-in-out;
+}
+
+.btn-juice {
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+.btn-juice:hover {
+  transform: translateY(-1px) scale(1.01);
+  filter: brightness(1.05);
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.28);
+}
+
+.btn-juice:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+.text-glow {
+  text-shadow:
+    0 0 12px rgba(251, 191, 36, 0.65),
+    0 0 24px rgba(251, 191, 36, 0.35);
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
